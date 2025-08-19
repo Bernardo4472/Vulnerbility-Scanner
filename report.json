@@ -1,0 +1,41 @@
+Scanning https://thesafe.ai ...
+[
+  {
+    "id": "hsts.weak",
+    "severity": "MEDIUM",
+    "category": "headers",
+    "title": "HSTS is present but weak",
+    "detail": "Recommended: max-age≥15552000, includeSubDomains, preload.",
+    "evidence": "max-age=31536000",
+    "remedy": "Use: max-age=15552000; includeSubDomains; preload",
+    "target_url": "https://thesafe.ai"
+  },
+  {
+    "id": "csp.missing",
+    "severity": "MEDIUM",
+    "category": "csp",
+    "title": "CSP header missing",
+    "detail": "No Content-Security-Policy; increases XSS and injection risk.",
+    "remedy": "Add a restrictive CSP; avoid 'unsafe-inline' and wildcards.",
+    "target_url": "https://thesafe.ai"
+  },
+  {
+    "id": "referrer-policy.missing",
+    "severity": "LOW",
+    "category": "headers",
+    "title": "Referrer-Policy missing",
+    "detail": "Referrer may leak sensitive paths to third parties.",
+    "remedy": "Use strict-origin-when-cross-origin or stricter.",
+    "target_url": "https://thesafe.ai"
+  },
+  {
+    "id": "server.header.leak",
+    "severity": "LOW",
+    "category": "headers",
+    "title": "Server header reveals technology",
+    "detail": "Exposed server/stack can help attackers fingerprint.",
+    "evidence": "Framer/5344c94",
+    "remedy": "Remove or normalize the Server header.",
+    "target_url": "https://thesafe.ai"
+  }
+]
